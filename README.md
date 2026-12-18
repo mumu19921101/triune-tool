@@ -2,7 +2,7 @@
 
 # Triune Tool｜三位 AI 協作聊天室
 
-> **English:** Triune Tool is a local, browser-based chat room where you work with three AI coding agents at once (Claude Code, OpenAI Codex and Google Antigravity). They discuss together, or you hand a job to one of them. It is built for video, design and creative studios, not just developers. Everything runs on your own computer with your own subscriptions. The interface and docs are in Traditional Chinese.
+> **English:** Triune Tool is a local, browser-based chat room where you work with three AI coding agents at once (Claude Code, OpenAI Codex and Google Antigravity). They discuss together, or you hand a job to one of them. It is built for video, design and creative studios, not just developers. Everything runs on your own computer with your own subscriptions. It only launches the unmodified official CLIs that you install and sign in to yourself; it never reads or forwards login tokens. Use your own account only, do not share access, and follow each vendor's terms. Not affiliated with Anthropic, OpenAI or Google. The interface and docs are in Traditional Chinese.
 
 Triune Tool 是裝在你自己電腦上的 AI 聊天室：你和三位 AI（Claude、GPT、Anti）在同一個畫面討論，也可以把工作派給其中一位去做。它是為影像、設計、創意工作室設計的，不用會寫程式也能用。
 
@@ -51,6 +51,19 @@ Triune Tool 是裝在你自己電腦上的 AI 聊天室：你和三位 AI（Clau
 - AI 的用量和費用由你自己的帳號負擔；本工具不提供任何帳號或額度。
 - 控制台只在本機 `127.0.0.1` 開放並需要存取碼；遠端連線只走 Tailscale 的私人網路。
 
+## 📋 使用條件（請務必遵守）
+
+Triune Tool 只是在你自己的電腦上，執行你自己安裝並登入的官方程式（Claude Code、Codex、Antigravity），不提供任何 AI 服務。三家的條款各有規定，使用時請遵守：
+
+1. **每個人用自己的帳號**：不要把你的 AI 帳號、這台電腦的 Triune Tool，或配對好的裝置給別人使用，也不要架設成服務讓別人透過你的訂閱使用 AI。Anthropic 和 OpenAI 都禁止共用或代理訂閱。
+2. **不要讀取或轉用登入憑證**：本工具不會讀取、儲存或轉送任何登入憑證（token）。如果你修改或擴充本工具，也請不要加入這類功能。
+3. **不要修改三家的官方程式**：本工具一律呼叫原版程式。
+4. **AI 做的事由你負責**：用遠端裝置派工時也一樣。Antigravity 的條款明確寫了這一點。
+5. **資料使用設定**：各家可能預設會用你的對話改進服務（例如 Antigravity），需要的話請到各家的設定裡關閉。
+
+各家條款可能會更新，請以官方最新版本為準：
+[Claude Code 法律與合規](https://code.claude.com/docs/en/legal-and-compliance)・[Anthropic 使用政策](https://www.anthropic.com/legal/aup)・[OpenAI 使用條款](https://openai.com/policies/terms-of-use/)・[OpenAI 使用政策](https://openai.com/policies/usage-policies/)・[Google Antigravity 條款](https://antigravity.google/terms/)
+
 ## 資料夾結構
 
 ```text
@@ -75,7 +88,7 @@ node --test hub/test       # 自動測試（用假 AI，不花額度）
 
 ## 免責聲明
 
-本專案是個人開發的開源工具，與 Anthropic、OpenAI、Google 沒有任何關係，也未經它們認可。Claude、Codex、ChatGPT、Antigravity、Gemini 是各自公司的商標。使用本工具時，請同時遵守各 AI 服務的使用條款。
+本專案是個人開發的開源工具，與 Anthropic、OpenAI、Google 沒有任何關係，也未經它們認可。Claude、Codex、ChatGPT、Antigravity、Gemini 是各自公司的商標。本工具不提供 Claude、ChatGPT 或 Gemini 的存取權，只搭配你自己安裝、登入的官方程式使用。使用本工具時，請同時遵守各 AI 服務的使用條款（見上方「使用條件」）。本專案依「現狀」提供，不負任何擔保責任。
 
 ## 授權
 
