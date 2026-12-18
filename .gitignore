@@ -1,0 +1,23 @@
+# 執行時自動產生的資料：對話、記憶、資料庫、存取碼、裝置、紀錄。永遠不要上傳。
+projects/
+hub/rooms/
+hub/runs/
+hub/running/
+hub/inbox/
+hub/backups/
+hub/tri.db*
+hub/*.lock
+hub/console_token_*
+hub/console_*.json
+hub/console_*.jsonl
+hub/usage_*.json
+hub/claude_mcp_free.json
+hub/_profile.json
+.tri/
+_versions/
+node_modules/
+
+# 系統產生的檔案
+.DS_Store
+Thumbs.db
+desktop.ini
