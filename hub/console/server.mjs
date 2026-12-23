@@ -229,7 +229,7 @@ const server = http.createServer(async (req, res) => {
         case '/api/r/main/restore': return send(res, 200, RO.restoreMain(needProject(pid), String(body.win || '')));
         case '/api/r/seat/clear': return send(res, 200, RO.clearSeat(needProject(pid), String(body.win || '')));
         case '/api/r/project/trash': { const id = needProject(String(body.id || '')); if (RO.busyProject(id)) return send(res, 400, { error: '這個專案還有人在回答，先按「停止」再刪除' }); return send(res, 200, CH.projectTrash(id)); }
-        case '/api/r/profile': { const old = PF.userName(); const p = PF.setUserName(body.name); RO.renameUser(['總監', old], p.name); return send(res, 200, p); }
+        case '/api/r/profile': { const old = PF.userName(); const p = PF.setUserName(body.name); RO.renameUser([old], p.name); return send(res, 200, p); }
         case '/api/r/main/destroy': return send(res, 200, RO.destroyMain(needProject(pid), String(body.win || '')));
         case '/api/r/project/destroy': { const id = String(body.id || ''); if (RO.busyProject(id)) return send(res, 400, { error: '這個專案還有人在回答，先按「停止」' }); const r = CH.projectRemove(id); RO.destroyProjectRooms(id); return send(res, 200, r); }
         case '/api/r/project/restore': return send(res, 200, CH.projectRestore(String(body.id || '')));
@@ -272,8 +272,6 @@ server.on('error', (e) => {
   } else { console.error(e); process.exit(1); }
 });
 
-// 以前的稱呼「總監」：開機時把記憶與摘要裡的換成目前的名稱（預設 ADMIN）。
-try { RO.renameUser(['總監'], PF.userName()); } catch (e) { console.error('改稱呼失敗：', e.message); }
 
 server.listen(PORT, '127.0.0.1', () => {
   fs.writeFileSync(TOKEN_FILE, TOKEN);

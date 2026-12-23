@@ -191,7 +191,7 @@ function notifyDone(s) {
     if (now.has(id) || (id === win && !document.hidden)) continue;
     const w = (s.windows || []).find((x) => x.id === id); if (!w) continue;
     try {
-      const n = new Notification('Triune Tool：回答完了', { body: `${w.kind === 'seat' ? `${w.title} 的分視窗` : w.title}有新的回覆`, tag: `tri-${project}-${id}` });
+      const n = new Notification('Triune Tool：回答完了', { body: `${w.kind === 'seat' ? `${w.title} 的分視窗` : w.title}有新的回覆`, icon: '/v2/img/icon-192.png?v=2', tag: `tri-${project}-${id}` });
       const pj = project; n.onclick = () => { window.focus(); if (pj === project) go(id); n.close(); };
     } catch {}
   }

@@ -249,7 +249,7 @@ export function browse(p) {
     items: ents.filter((e) => e.isDirectory() && ok(e) && !badDir(path.join(d, e.name))).map((e) => ({ name: e.name, path: path.join(d, e.name) })).sort((a, b) => a.name.localeCompare(b.name, 'zh-Hant')), files };
 }
 
-// 使用者改名：把每個專案的記憶與對話摘要裡的舊稱呼（包括以前的「總監」）換成新名稱。換之前先備份記憶，可以在記憶視窗還原。
+// 使用者改名：把每個專案的記憶與對話摘要裡的舊稱呼換成新名稱。換之前先備份記憶，可以在記憶視窗還原。
 export function renameUser(olds, to) {
   const names = [...new Set(olds.map((x) => String(x || '').trim()).filter((x) => x.length >= 2 && x !== to && x !== '用戶'))];
   if (!names.length || !to) return { changed: 0 };
